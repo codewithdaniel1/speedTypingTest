@@ -1,5 +1,5 @@
 # speedTypingTest
-Automates a typing test. Types over 1000 words per minute with 100% accuracy.
+A Selenium exercise that enters text into a typing test automatically.
 
 
 This is a fun little project that types for you.
