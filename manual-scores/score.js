@@ -10,5 +10,14 @@ function grossWpm(entry) {
       return entry.typed.length / 5 / (entry.seconds / 60);
     }
 
-const result = grossWpm(read(files[0]));
-console.log(result.toFixed(1) + ' WPM');
+function exactCharacters(entry) {
+  let matches = 0;
+  for (let index = 0; index < entry.typed.length; index += 1) {
+    if (entry.typed[index] === entry.target[index]) matches += 1;
+  }
+  return matches;
+}
+
+const entry = read(files[0]);
+console.log(grossWpm(entry).toFixed(1) + ' WPM');
+console.log(exactCharacters(entry) + ' matching character positions');
