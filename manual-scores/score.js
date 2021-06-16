@@ -18,6 +18,13 @@ function exactCharacters(entry) {
   return matches;
 }
 
-const entry = read(files[0]);
-console.log(grossWpm(entry).toFixed(1) + ' WPM');
-console.log(exactCharacters(entry) + ' matching character positions');
+function score(entry) {
+  return {
+    wpm: grossWpm(entry),
+    accuracy: entry.typed.length ? exactCharacters(entry) / entry.typed.length : 0
+  };
+}
+
+const result = score(read(files[0]));
+console.log(result.wpm.toFixed(1) + ' WPM');
+console.log((result.accuracy * 100).toFixed(1) + '% positional accuracy');
