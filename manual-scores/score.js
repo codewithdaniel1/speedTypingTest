@@ -19,6 +19,10 @@ function exactCharacters(entry) {
 }
 
 function score(entry) {
+  if (typeof entry.target !== 'string' || typeof entry.typed !== 'string' ||
+      !Number.isFinite(entry.seconds) || entry.seconds <= 0) {
+    throw new Error('Provide target text, typed text and a positive duration');
+  }
   return {
     wpm: grossWpm(entry),
     accuracy: entry.typed.length ? exactCharacters(entry) / entry.typed.length : 0
