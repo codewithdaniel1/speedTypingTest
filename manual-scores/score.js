@@ -29,6 +29,8 @@ function score(entry) {
   };
 }
 
-const result = score(read(files[0]));
-console.log(result.wpm.toFixed(1) + ' WPM');
-console.log((result.accuracy * 100).toFixed(1) + '% positional accuracy');
+for (const file of files) {
+  const result = score(read(file));
+  console.log(path.basename(file), result.wpm.toFixed(1) + ' WPM',
+              (result.accuracy * 100).toFixed(1) + '% positional accuracy');
+}
