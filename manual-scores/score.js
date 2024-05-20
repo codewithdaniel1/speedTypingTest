@@ -25,12 +25,14 @@ function score(entry) {
   }
   return {
     wpm: grossWpm(entry),
+    seconds: entry.seconds,
     accuracy: entry.typed.length ? exactCharacters(entry) / entry.typed.length : 0
   };
 }
 
 for (const file of files) {
   const result = score(read(file));
+  const minutes = (result.seconds / 60).toFixed(2);
   console.log(path.basename(file), result.wpm.toFixed(1) + ' WPM',
-              (result.accuracy * 100).toFixed(1) + '% positional accuracy');
+              (result.accuracy * 100).toFixed(1) + '% positional accuracy', minutes + ' min');
 }
